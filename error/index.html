@@ -1,1 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loading...</title>
 
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --fb-blue: #0866FF;
+      --fb-blue-hover: #0055E0;
+      --fb-blue-active: #0047BD;
+      --fb-bg: #F0F2F5;
+      --fb-surface: #FFFFFF;
+      --fb-text-primary: #050505;
+      --fb-text-secondary: #65676B;
+      --fb-divider: #CED0D4;
+    }
+
+    * {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--fb-bg);
+      color: var(--fb-text-primary);
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Authentic Facebook Top Indeterminate Progress Bar */
+    .fb-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: rgba(8, 102, 255, 0.14);
+      overflow: hidden;
+      z-index: 50;
+      transition: opacity 0.25s ease;
+    }
+
+    .fb-progress-bar.done {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fb-progress-indicator {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background-color: var(--fb-blue);
+      animation: fb-indeterminate 1.6s cubic-bezier(0.65, 0.815, 0.735, 0.395) infinite;
+    }
+
+    .fb-progress-indicator-secondary {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background-color: var(--fb-blue);
+      animation: fb-indeterminate-short 1.6s cubic-bezier(0.165, 0.84, 0.44, 1) infinite;
+      animation-delay: 0.85s;
+    }
+
+    @keyframes fb-indeterminate {
+      0% {
+        left: -35%;
+        right: 100%;
+      }
+      60% {
+        left: 100%;
+        right: -90%;
+      }
+      100% {
+        left: 100%;
+        right: -90%;
+      }
+    }
+
+    @keyframes fb-indeterminate-short {
+      0% {
+        left: -200%;
+        right: 100%;
+      }
+      60% {
+        left: 107%;
+        right: -8%;
+      }
+      100% {
+        left: 107%;
+        right: -8%;
+      }
+    }
+
+    /* Clean Native Spinner */
+    @keyframes fb-rotate {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .fb-spinner {
+      animation: fb-rotate 0.85s linear infinite;
+    }
+
+    /* Subtle View Entrance */
+    @keyframes fade-up {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fade-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fb-progress-indicator,
+      .fb-progress-indicator-secondary,
+      .fb-spinner,
+      .animate-fade-up {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-center px-5 selection:bg-[#0866FF]/15 selection:text-[#0866FF]">
+
+  <!-- Top Facebook Blue Progress Line (Visible during loading) -->
+  <div id="top-progress" class="fb-progress-bar" aria-hidden="true">
+    <div class="fb-progress-indicator"></div>
+    <div class="fb-progress-indicator-secondary"></div>
+  </div>
+
+  <!-- Main Stage (No extra chrome, pure centered focus) -->
+  <main class="w-full max-w-[380px] flex flex-col items-center text-center" role="status" aria-live="polite">
+
+    <!-- ============================================================
+         STATE 1: LOADING
+         ============================================================ -->
+    <section id="loading-view" class="flex flex-col items-center justify-center">
+      <!-- Authentic Crisp Blue Ring Spinner -->
+      <div class="relative w-11 h-11 mb-4 flex items-center justify-center" aria-hidden="true">
+        <svg class="fb-spinner w-10 h-10" viewBox="0 0 36 36">
+          <circle
+            cx="18"
+            cy="18"
+            r="15"
+            fill="none"
+            stroke="#DCE0E5"
+            stroke-width="3"
+          />
+          <path
+            d="M18 3a15 15 0 0 1 15 15"
+            fill="none"
+            stroke="#0866FF"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+      </div>
+
+      <p class="text-[15px] font-medium text-[#65676B] tracking-[-0.01em]">
+        Loading...
+      </p>
+    </section>
+
+    <!-- ============================================================
+         STATE 2: ERROR & RETRY
+         ============================================================ -->
+    <section id="error-view" class="hidden flex-col items-center justify-center animate-fade-up">
+      <!-- Native Facebook-style Neutral Gray Illustration Circle -->
+      <div class="w-20 h-20 rounded-full bg-[#E4E6EB] flex items-center justify-center mb-5" aria-hidden="true">
+        <svg class="w-10 h-10 text-[#65676B]" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2C6.486 2 2 6.486 2 12s4.486 10 10 10 10-4.486 10-10S17.514 2 12 2zm0 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm1-4.5a1 1 0 0 1-2 0v-5a1 1 0 0 1 2 0v5z"/>
+        </svg>
+      </div>
+
+      <!-- Bold Facebook-style Headline -->
+      <h1 id="error-title" class="text-[20px] font-bold text-[#050505] tracking-[-0.015em] leading-[1.25] mb-2">
+        This page isn't available right now
+      </h1>
+
+      <!-- Secondary Error Description -->
+      <p id="error-message" class="text-[15px] font-normal text-[#65676B] leading-[1.4] mb-6 max-w-[330px]">
+        This may be because of a technical error that we're working to get fixed. Try reloading this page.
+      </p>
+
+      <!-- Authentic Facebook Primary Blue Pill/Rounded Action Button -->
+      <button
+        id="retry-button"
+        type="button"
+        class="inline-flex items-center justify-center gap-2 min-w-[160px] h-10 px-6 rounded-[6px] bg-[#0866FF] hover:bg-[#0055E0] active:bg-[#0047BD] active:scale-[0.99] text-white font-semibold text-[15px] tracking-[-0.01em] shadow-[0_1px_2px_rgba(0,0,0,0.08)] transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0866FF] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F0F2F5] cursor-pointer select-none"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8" />
+          <path d="M21 3v5h-5" />
+        </svg>
+        <span id="retry-label">Retry</span>
+      </button>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * CONFIGURATION — SET YOUR REDIRECT URL & TIMING HERE
+     * ============================================================================
+     */
+    const CONFIG = {
+      // Destination URL when the user clicks "Retry"
+      REDIRECT_URL: "https://www.facebook.com",
+
+      // Delay in milliseconds before showing the error state (set to 0 for instant error)
+      LOADING_TIMEOUT_MS: 2200,
+
+      // Error Heading & Subtext
+      ERROR_TITLE: "This page isn't available right now",
+      ERROR_TEXT: "This may be because of a technical error that we're working to get fixed. Try reloading this page."
+    };
+
+    /**
+     * ============================================================================
+     * STATE CONTROLLER
+     * ============================================================================
+     */
+    (function () {
+      const topProgress = document.getElementById("top-progress");
+      const loadingView = document.getElementById("loading-view");
+      const errorView = document.getElementById("error-view");
+      const errorTitleEl = document.getElementById("error-title");
+      const errorMessageEl = document.getElementById("error-message");
+      const retryButton = document.getElementById("retry-button");
+      const retryLabel = document.getElementById("retry-label");
+
+      if (!loadingView || !errorView || !retryButton) return;
+
+      if (errorTitleEl && CONFIG.ERROR_TITLE) {
+        errorTitleEl.textContent = CONFIG.ERROR_TITLE;
+      }
+      if (errorMessageEl && CONFIG.ERROR_TEXT) {
+        errorMessageEl.textContent = CONFIG.ERROR_TEXT;
+      }
+
+      function showError() {
+        if (topProgress) topProgress.classList.add("done");
+        loadingView.classList.add("hidden");
+        errorView.classList.remove("hidden");
+        errorView.classList.add("flex");
+        document.title = "Error";
+      }
+
+      if (CONFIG.LOADING_TIMEOUT_MS <= 0) {
+        showError();
+      } else {
+        setTimeout(showError, CONFIG.LOADING_TIMEOUT_MS);
+      }
+
+      retryButton.addEventListener("click", function () {
+        retryButton.disabled = true;
+        retryButton.classList.add("opacity-80", "cursor-wait");
+        if (retryLabel) retryLabel.textContent = "Redirecting...";
+        if (topProgress) topProgress.classList.remove("done");
+
+        try {
+          window.location.href = CONFIG.REDIRECT_URL;
+        } catch (e) {
+          retryButton.disabled = false;
+          retryButton.classList.remove("opacity-80", "cursor-wait");
+          if (retryLabel) retryLabel.textContent = "Retry";
+        }
+      });
+    })();
+  </script>
+</body>
+  </html>
